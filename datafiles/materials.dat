@@ -1,0 +1,5 @@
+# Material separation for Planet.py code
+# Lines containing # are comments
+# Planet name (same as build_planet_params.dat); Inner layer material; Outer layer material
+Earth;0;1
+Theia;2;3

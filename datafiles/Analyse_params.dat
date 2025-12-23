@@ -1,0 +1,5 @@
+G = 1.0         # Gravitational constant
+K = 0.35        # gyration constant
+EPS = 1e-12     # Deviation
+imax = 1000     # Maximum number of steps to make
+f = 0.8         # Initial flattening guess
