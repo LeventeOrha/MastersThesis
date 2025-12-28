@@ -333,7 +333,7 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, 
     # Print out results, can also avoid to print if res_file is non-existing
     if os.path.exists(res_file):
         with open(res_file, 'a') as res:
-            res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {(M_Moon / M_Moon_orig):17.4f} |\n")
+            res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {np.max([M_Moon / M_Moon_orig, 0.0]):17.4f} |\n")
 
     # Writing out particle data to a csv file, to debug material
     # with open("Last_particles.csv", "wt", encoding="utf-8") as out:
