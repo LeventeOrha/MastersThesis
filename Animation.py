@@ -29,7 +29,7 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
 
     # Create own colormap (for specific number of materials)
     if nr_mat == 4:
-        colors = ["#fa0202", "#02fa4d", "#02faee", "#9f02fa"]
+        colors = ["#1f3a5f", "#5bc0eb", "#7b1e1e", "#f4a261"] # ["#fa0202", "#02fa4d", "#02faee", "#9f02fa"]
     elif nr_mat == 6:
         colors = ["#fa0202", "#02fa4d", "#a3fa02", "#02faee", "#9f02fa", "#2b02fa"]
 
