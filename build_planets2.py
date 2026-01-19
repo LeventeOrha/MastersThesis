@@ -7,7 +7,7 @@ impactor_file = "./datafiles/theia13ms.dat"
 impactor_name = "Theia"
 output = "impact.00000"
 r = 0.0
-phi = np.rad2deg(np.arcsin(0.80))
+phi = 45 # np.rad2deg(np.arcsin(0.80))
 
 def relax(planet: Planet, N_tot: float):
     # Only relaxing a planet, if there is no relaxed version already
@@ -135,4 +135,4 @@ def build_planets(N_tot: float, v_imp: float, res_file: str = "./Results.md"):
     return M_t, R_t, M_i
 
 if __name__ == "__main__":
-    build_planets(1e5, 8.27, res_file='')
+    build_planets(1e6, 9.17, res_file='')
