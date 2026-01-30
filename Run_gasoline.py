@@ -5,17 +5,18 @@ import os
 import shutil
 import subprocess
 import Animation as anim
+import sys
 
-impact_name = "GD_1e5"  # Name of the impact simulation
+impact_name = sys.argv[1]  # Name of the impact simulation sys.argv[1]
 N_tot = 1e5
-v_imp = 9.36
+v_imp =  float(sys.argv[3])
 
 analyse_params = "./datafiles/Analyse_params.dat" # Parameters file for analysis
-n_steps = 215 # Number of steps for Gasoline run
-results_file = "Results.md" # File to store results summary
+n_steps = 2150 # Number of steps for Gasoline run
+results_file = "./Results.md" # f"./Results/{impact_name}/Results.md" # "Results.md" # File to store results summary f"./Results/{impact_name}/Results.md"
 
 notify = True # Whether to send notification when done
-gasoline = "/uio/hume/student-u07/leventeo/Thesis/gasoline/gasoline_GD" # Path to Gasoline executable
+gasoline = f"/uio/hume/student-u07/leventeo/Thesis/gasoline/gasoline_{sys.argv[2]}" # Path to Gasoline executable {sys.argv[2]}
 input_file = "./build_planet_params.dat" # Input file for planet building and impact setup
 gas_input_file = "impact.00000" # Input file for Gasoline
 
@@ -45,7 +46,7 @@ else:
             M_pi_t = float(input("Mass of pre-impact target: "))
             R_pi_t = float(input("Radius of pre-impact target: "))
             M_pi_i = float(input("Mass of pre-impact impactor: "))
-        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file="")
+        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file='')
         exit()
     if answer == "c":
         exit()
