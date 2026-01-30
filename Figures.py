@@ -19,7 +19,7 @@ files = {
     "Init_impact": "./impact.00000", # "./Results/GD_1e6/datafiles/impact.00000"
     "Nr_mat": 4,
     "Init_impact_fig": "./Figures/Initial_impact.pdf",
-    "Results_dir": "I_GD_1e6",
+    "Results_dir": "IGD_1e5_b70",
     "Long_relax": "./Relax/Relax_500.log"
 }
 
@@ -169,7 +169,7 @@ def plot_results(files: dict):
     # Create a 2×3 figure of the first, last, and other, evenly spaced timesteps
     nums = []
     for file in os.listdir("./Results/" + files["Results_dir"]):
-        if ("Material" not in file) and ("log" not in file) and ("." in file) and ("gif" not in file) and ("pdf" not in file) and ("png" not in file):
+        if ("Material" not in file) and ("log" not in file) and ("." in file) and ("gif" not in file) and ("pdf" not in file) and ("png" not in file) and ("md" not in file):
             nums.append(int(file.split(".")[1]))
 
     nums = np.array(sorted(nums))
@@ -220,7 +220,7 @@ def plot_results(files: dict):
         ax.scatter(x, y, c=mat, cmap=cmap)
 
         ax.text(
-            0.95, 0.95, f"t = {(float(act_files[i]) * 806.727 / 3600):.2f}", # Converted to actual hours
+            0.95, 0.95, f"t = {(float(act_files[i]) * 806.727 / 36000):.2f}", # Converted to actual hours
             transform=ax.transAxes,
             ha="right", va='top',
             bbox=dict(boxstyle="round", fc="white", ec="#e4e4e4", alpha=0.8)
@@ -254,67 +254,6 @@ class Run:
         
     def add_dFE(self, dFE: np.array):
         self.dFE = dFE
-
-def b_comp():
-    b = np.arange(0.5, 0.85, 0.05)
-
-    IGD = Run(b)
-    IGD.add_M([0.0, 0.0, 0.0, 0.14, 1.2181, 1.7265, 0.9833])
-    IGD.add_L([0.4202, 0.3369, 0.3318, 0.3656, 0.5803, 0.6079, 0.4984])
-    IGD.add_df([17.7418, -3.2013, -20.1590, -32.9126, -52.0430, -59.8958, -45.6780])
-    IGD.add_dFE([8.5191, 10.4978, 12.8776, 13.9402, 11.1882, 13.6044, 18.1158])
-
-    GD = Run(b)
-    GD.add_M([0.0, 0.0, 0.0, 0.2438, 1.1517, 1.8203, 1.0953])
-    GD.add_L([0.3856, 0.3332, 0.3328, 0.3780, 0.5708, 0.5892, 0.4004])
-    GD.add_df([6.3830, -12.5731, -26.3417, -33.2878, -48.7709, -59.9505, -46.0112])
-    GD.add_dFE([7.5824, 9.0423, 11.5134, 12.3958, 8.8852, 10.2448, 3.7652])
-
-    T = Run(b)
-    T.add_M([0.0, 0.0, 0.0, 0.4817, 1.3630, 1.8371, 1.1074])
-    T.add_L([0.3741, 0.3106, 0.3331, 0.3662, 0.5515, 0.5438, 0.3875])
-    T.add_df([9.8676, -16.6283, -21.9779, -34.2880, -50.4099, -59.1382, -52.8995])
-    T.add_dFE([6.1205, 8.7282, 10.6045, 11.4048, 7.6733, 7.4490, 2.5435])
-    
-    IT = Run(b)
-    IT.add_M([0.0, 0.0, 0.0, 0.1233, 1.8724, 1.3517, 0.8834])
-    IT.add_L([0.4088, 0.3382, 0.3193, 0.3699, 0.5761, 0.5764, 0.4502])
-    IT.add_df([19.0975, -1.7596, -19.6726, -32.9401, -58.2934, -53.0863, -40.1757])
-    IT.add_dFE([8.6004, 11.2249, 13.0388, 13.4098, 8.9252, 11.2709, 12.2311])
-
-    fig, ax = plt.subplots(2, 2, figsize=(12,8))
-
-    ax[0,0].plot(b, IGD.M_m, ".", color="blue", alpha=0.8, label="IGD")
-    ax[0,0].plot(b, GD.M_m, "s", color="orange", alpha=0.8, label="GD")
-    ax[0,0].plot(b, T.M_m, "P", color="green", alpha=0.8, label="T")
-    ax[0,0].plot(b, IT.M_m, "*", color="cyan", alpha=0.8, label="IT")
-    ax[0,0].set_xlabel("b")
-    ax[0,0].set_ylabel(r"$\frac{M_m}{M_M}$")
-    ax[0,0].legend()
-
-    ax[0,1].plot(b, IGD.L_D, ".", color="blue", alpha=0.8)
-    ax[0,1].plot(b, GD.L_D, "s", color="orange", alpha=0.8)
-    ax[0,1].plot(b, T.L_D, "P", color="green", alpha=0.8)
-    ax[0,1].plot(b, IT.L_D, "*", color="cyan", alpha=0.8)
-    ax[0,1].set_xlabel("b")
-    ax[0,1].set_ylabel(r"$\frac{L_D}{L_{EM}}$")
-
-    ax[1,0].plot(b, IGD.df, ".", color="blue", alpha=0.8)
-    ax[1,0].plot(b, GD.df, "s", color="orange", alpha=0.8)
-    ax[1,0].plot(b, T.df, "P", color="green", alpha=0.8)
-    ax[1,0].plot(b, IT.df, "*", color="cyan", alpha=0.8)
-    ax[1,0].set_xlabel("b")
-    ax[1,0].set_ylabel(r"$\delta f_{T}$")
-
-    ax[1,1].plot(b, IGD.dFE, ".", color="blue", alpha=0.8)
-    ax[1,1].plot(b, GD.dFE, "s", color="orange", alpha=0.8)
-    ax[1,1].plot(b, T.dFE, "P", color="green", alpha=0.8)
-    ax[1,1].plot(b, IT.dFE, "*", color="cyan", alpha=0.8)
-    ax[1,1].set_xlabel("b")
-    ax[1,1].set_ylabel(r"$\delta FE$")
-
-    fig.tight_layout()
-    fig.savefig("Results_comparison.pdf")
 
 def Np_comp():
     b = np.array([1e4, 1e5, 1e6])
@@ -381,9 +320,61 @@ def Np_comp():
     fig.tight_layout()
     fig.savefig("Figures/Comp_Np.pdf")
 
+def b_comp(file: str):
+    """
+    Create results comparison for the different b values - M_M, df, dFE, L_D - M_D
+    
+    :param file: Source file - ";" separated values
+    :type file: str
+    """
+    data = np.genfromtxt(file, skip_header=0, delimiter=";")
+
+    # Filter out to only N_p = 1e5
+    data = data[data[:,1] == 1e5]
+    T = data[data[:,0] == 1]
+    GD = data[data[:,0] == 2]
+    IT = data[data[:,0] == 3]
+    IGD = data[data[:,0] == 4]
+    b = np.unique(data[:,2])
+
+    # L_D is column 5, M_D is 6
+    fig, ax = plt.subplots(2,2, figsize=(12, 8))
+
+    ax[0,0].plot(b, T[:,10], "P", color="green", alpha=0.8, label="T")
+    ax[0,0].plot(b, GD[:,10], "s", color="orange", alpha=0.8, label="GD")
+    ax[0,0].plot(b, IT[:,10], "*", color="cyan", alpha=0.8, label="IT")
+    ax[0,0].plot(b, IGD[:,10], ".", color="blue", alpha=0.8, label="IGD")
+    ax[0,0].legend()
+    ax[0,0].set_xlabel("b")
+    ax[0,0].set_ylabel(r"$M_m\;[M_M]$")
+
+    ax[0,1].plot(T[:,6], T[:,5], "P", color="green", alpha=0.8)
+    ax[0,1].plot(GD[:,6], GD[:,5], "s", color="orange", alpha=0.8)
+    ax[0,1].plot(IT[:,6], IT[:,5], "*", color="cyan", alpha=0.8)
+    ax[0,1].plot(IGD[:,6], IGD[:,5], ".", color="blue", alpha=0.8)
+    ax[0,1].set_ylabel(r"$L_D\;[L_{EM}]$")
+    ax[0,1].set_xlabel(r"$M_D\;[M_M]$")
+
+    ax[1,0].plot(b, T[:,9], "P", color="green", alpha=0.8)
+    ax[1,0].plot(b, GD[:,9], "s", color="orange", alpha=0.8)
+    ax[1,0].plot(b, IT[:,9], "*", color="cyan", alpha=0.8)
+    ax[1,0].plot(b, IGD[:,9], ".", color="blue", alpha=0.8)
+    ax[1,0].set_xlabel("b")
+    ax[1,0].set_ylabel(r"$\delta f_T$")
+
+    ax[1,1].plot(b, T[:,7], "P", color="green", alpha=0.8)
+    ax[1,1].plot(b, GD[:,7], "s", color="orange", alpha=0.8)
+    ax[1,1].plot(b, IT[:,7], "*", color="cyan", alpha=0.8)
+    ax[1,1].plot(b, IGD[:,7], ".", color="blue", alpha=0.8)
+    ax[1,1].set_xlabel("b")
+    ax[1,1].set_ylabel(r"$\delta FE$")
+
+    fig.tight_layout()
+    fig.savefig("Figures/Results_comparison3.pdf")
+
 
 # plot_results(files)
 # log_relax_length(files)
-init_setup(files, imshow=True)
-# b_comp()
+# init_setup(files, imshow=True)
 # Np_comp()
+b_comp("Results.csv")
