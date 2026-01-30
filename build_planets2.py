@@ -7,7 +7,7 @@ impactor_file = "./datafiles/theia13ms.dat"
 impactor_name = "Theia"
 output = "impact.00000"
 r = 0.0
-phi = 45 # np.rad2deg(np.arcsin(0.80))
+phi = 45 #np.rad2deg(np.arcsin(0.80))
 
 def relax(planet: Planet, N_tot: float):
     # Only relaxing a planet, if there is no relaxed version already
