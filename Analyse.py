@@ -181,7 +181,69 @@ def calc_mixing(all_particles: list[Particle], material: int = 1):
     df = ((F_D / F_P) - 1.0) * 100 # Mixing of material
 
     return df
+
+def plot_disk(all_particles: list, file: str):
+    '''
+    Create a figure of particles in the last step, different coloring for the different types
     
+    :param all_particles: All particles, class Particle
+    :type all_particles: list
+
+    :param file: Filename to save figure
+    :type file: str
+    '''
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(1,1, figsize=(8,8))
+
+    colors = ["red", "blue", "green"]
+    states = ["escaped", "disk", "planet"]
+
+    for i in range(len(states)):
+        x = []
+        y = []
+        for part in all_particles:
+            if part.status == states[i]:
+                x.append(part.r[0])
+                y.append(part.r[1])
+        
+        ax.scatter(x, y, color=colors[i], label=states[i])
+
+    ax.set_xlabel(r"x [$R_{\oplus}$]")
+    ax.set_ylabel(r"y [$R_{\oplus}$]")
+    ax.legend()
+    # ax.set_xlim(-10, 8)
+    # ax.set_ylim(-10, 8)
+
+    fig.tight_layout()
+    fig.savefig(file, dpi=500)
+
+def write_particles(all_particles: list[Particle], file: str):
+    '''
+    Write out particle data to a file - 0 for planet, 1 for disk, 2 for escaped
+    
+    :param all_particles: List of all particles
+    :type all_particles: list[Particle]
+    :param file: Destination to write all particles into
+    :type file: str
+    '''
+
+    with open(file, "wt") as out:
+        out.write("# x ; y ; z ; vx ; vy ; vz ; m ; material ; epsilon ; r ; hx ; hy ; hz ; status\n")
+        for part in all_particles:
+            out.write(f"{part.r[0]};{part.r[1]};{part.r[2]};")
+            out.write(f"{part.v[0]};{part.v[1]};{part.v[2]};")
+            out.write(f"{part.mass};{part.mat};{part.eps};{part.periapsis};")
+            out.write(f"{part.h[0]};{part.h[1]};{part.h[2]};")
+            if part.status == "planet":
+                out.write(f"0\n")
+            elif part.status == "disk":
+                out.write("1\n")
+            elif part.status == "escaped":
+                out.write("2\n")
+            else:
+                out.write("-1\n")
+
 def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, res_file: str = "Results.md"):
     '''
     Code to analyse the results of the impact simulation
@@ -340,6 +402,9 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, 
     if os.path.exists(res_file):
         with open(res_file, 'a') as res:
             res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {np.max([M_Moon / M_Moon_orig, 0.0]):17.4f} |\n")
+
+    plot_disk(all_particles, "./Figures/Disk.png")
+    write_particles(all_particles, "IGD_1e5_b70.csv")
 
     # Writing out particle data to a csv file, to debug material
     # with open("Last_particles.csv", "wt", encoding="utf-8") as out:
