@@ -23,11 +23,11 @@ files = {
     "Long_relax": "./Relax/Relax_500.log"
 }
 
-def log_relax_length(files: dict, dSecUnit: float = 806.727, relax: int = 215):
+def log_relax_length(files: dict, dSecUnit: float = 806.727, relax: int = 21.5):
     # Log file for relaxation length (1000 steps)
     data = np.genfromtxt(files["Long_relax"], skip_header=36, delimiter=' ')
 
-    t = data[:,0] * 10 # Times ten gives the number of steps
+    t = data[:,0]
     t = t * dSecUnit # Converts to seconds
     t = t / 3600 # Converting to hours
 
@@ -46,7 +46,7 @@ def log_relax_length(files: dict, dSecUnit: float = 806.727, relax: int = 215):
         a.axvline(relax, color="k", linestyle='--')
 
     fig.tight_layout()
-    fig.savefig("Log_500.pdf")
+    fig.savefig("Figures/Log_500.pdf")
 
 def rad_prof(files: dict):
     # Radial profile of planets, with particles
@@ -374,7 +374,7 @@ def b_comp(file: str):
 
 
 # plot_results(files)
-# log_relax_length(files)
+log_relax_length(files)
 # init_setup(files, imshow=True)
 # Np_comp()
-b_comp("Results.csv")
+# b_comp("Results.csv")
