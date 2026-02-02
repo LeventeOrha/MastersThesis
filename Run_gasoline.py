@@ -46,7 +46,7 @@ else:
             M_pi_t = float(input("Mass of pre-impact target: "))
             R_pi_t = float(input("Radius of pre-impact target: "))
             M_pi_i = float(input("Mass of pre-impact impactor: "))
-        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file='')
+        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file="")
         exit()
     if answer == "c":
         exit()
