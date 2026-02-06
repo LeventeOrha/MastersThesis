@@ -372,9 +372,72 @@ def b_comp(file: str):
     fig.tight_layout()
     fig.savefig("Figures/Results_comparison3.pdf")
 
+def plot_disk(files: list):
+    """
+    Creating a 2×2 figure out of four files
+    Using .csv results from Analyse.py
+    First line is M_t;R_t;M_i;R_i;R_p (after impact)
+    Second is header for the rest
+    
+    :param files: List of four source files
+    :type files: list[str]
+    """
+    def read_file(file: str):
+        with open(file, "rt") as inp:
+            M_t, R_t, M_i, R_i, R_p = map(float, inp.readline().strip().split(";"))
+        rho_t = M_t / (4.0/3.0 * np.pi * R_t**3)
+        rho_i = M_i / (4.0/3.0 * np.pi * R_i**3)
+
+        R_roche = R_p * (2.0 * rho_t / rho_i)**(1.0/3.0)
+
+        data = np.genfromtxt(file, delimiter=";", skip_header=2)
+
+        x = data[:,0]
+        y = data[:,1]
+        z = data[:,2]
+        status = data[:,13]
+
+        return x, y, z, status, R_roche
+    
+    colors = ["green", "blue", "red"]
+    states = ["Planet", "Disk", "Escaped"]
+
+    fig, axes = plt.subplots(2,2, figsize=(8,8))
+
+    axes = [axes[0,0], axes[0,1], axes[1,0], axes[1,1]]
+
+    for i in range(len(axes)):
+        ax = axes[i]
+        x, y, z, status, R_r = read_file(files[i])
+
+        for j in range(len(states)):
+            x_mask = x[status == j]
+            y_mask = y[status == j]
+            z_mask = z[status == j]
+            x_mask = x_mask[z_mask < -1]
+            y_mask = y_mask[z_mask < -1]
+            ax.scatter(x_mask, y_mask, color=colors[j], label=states[j])
+
+        circ = plt.Circle((0,0), R_r, fill=False, color="orange")
+
+        limit = 15
+        ax.add_artist(circ)
+        ax.set_xlabel(r"x [$R_{\oplus}$]")
+        ax.set_ylabel(r"y [$R_{\oplus}$]")
+        ax.set_xlim(-limit, limit)
+        ax.set_ylim(-limit, limit)
+        ax.set_aspect("equal")
+        ax.set_title(files[i].split("_")[0])
+
+    axes[0].legend()
+
+    fig.tight_layout()
+    fig.savefig("./Figures/Disk4.png", dpi=600)
+
 
 # plot_results(files)
-log_relax_length(files)
+# log_relax_length(files)
 # init_setup(files, imshow=True)
 # Np_comp()
 # b_comp("Results.csv")
+plot_disk(["T_1e5_b70.csv", "GD_1e5_b70.csv", "IT_1e5_b70.csv", "IGD_1e5_b70.csv"])
