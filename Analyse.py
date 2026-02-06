@@ -182,7 +182,7 @@ def calc_mixing(all_particles: list[Particle], material: int = 1):
 
     return df
 
-def plot_disk(all_particles: list, file: str):
+def plot_disk(all_particles: list, file: str, rho_t: float, rho_i: float, R_p: float):
     '''
     Create a figure of particles in the last step, different coloring for the different types
     
@@ -209,26 +209,48 @@ def plot_disk(all_particles: list, file: str):
         
         ax.scatter(x, y, color=colors[i], label=states[i])
 
+    R_roche = R_p * (2.0 * rho_t / rho_i)**(1.0/3.0)
+    circ = plt.Circle((0,0), R_roche, fill = False)
+
+    ax.add_artist(circ)
     ax.set_xlabel(r"x [$R_{\oplus}$]")
     ax.set_ylabel(r"y [$R_{\oplus}$]")
     ax.legend()
-    # ax.set_xlim(-10, 8)
-    # ax.set_ylim(-10, 8)
+    ax.set_xlim(-12.56, 12.56)
+    ax.set_ylim(-12.56, 12.56)
+    ax.set_aspect("equal")
 
     fig.tight_layout()
     fig.savefig(file, dpi=500)
 
-def write_particles(all_particles: list[Particle], file: str):
+def write_particles(all_particles: list[Particle], file: str, M_t: float, R_t: float, M_i: float, R_i: float, R_p: float):
     '''
     Write out particle data to a file - 0 for planet, 1 for disk, 2 for escaped
     
     :param all_particles: List of all particles
     :type all_particles: list[Particle]
+
     :param file: Destination to write all particles into
     :type file: str
+
+    :param M_t: Pre-impact mass of target
+    :type M_t: float
+    
+    :param R_t: Pre-impact radius of target
+    :type R_t: float
+    
+    :param M_i: Pre-impact mass of impactor
+    :type M_i: float
+    
+    :param R_i: Pre-impact mass of impactor
+    :type R_i: float
+    
+    :param R_p: Radius of final planet
+    :type R_p: float
     '''
 
     with open(file, "wt") as out:
+        out.write(f"{M_t};{R_t};{M_i};{R_i};{R_p}\n")
         out.write("# x ; y ; z ; vx ; vy ; vz ; m ; material ; epsilon ; r ; hx ; hy ; hz ; status\n")
         for part in all_particles:
             out.write(f"{part.r[0]};{part.r[1]};{part.r[2]};")
@@ -244,7 +266,7 @@ def write_particles(all_particles: list[Particle], file: str):
             else:
                 out.write("-1\n")
 
-def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, res_file: str = "Results.md"):
+def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, R_pi_i: float, f: float = 0.8, res_file: str = "Results.md"):
     '''
     Code to analyse the results of the impact simulation
     
@@ -258,6 +280,8 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, 
         Pre-impact radius of target
     M_pi_i: `float`
         Pre-impact mass of impactor
+    R_pi_i: `float`
+        Pre-impact radius of impactor
     f: `float`
         Initial flattening guess
     res_file: `string`
@@ -383,9 +407,12 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, 
         bound_part.append(part)
     L_sys = calc_L(bound_part)
 
+    # Get new planet radius
+    R_p = (a*a*b)**(1.0/3.0)
+
     # Printing out results
     print(f"Final flattening: {fs[-1]:.3f}\nFinal planet mass: {Ms[-1]:.3f}\tNr of particles: {Ms[-1]//all_particles[0].mass:.3f}")
-    print(f"Final planet radius: {(a*a*b)**(1.0/3.0):.3f}")
+    print(f"Final planet radius: {R_p:.3f}")
     print(f"Final escaped mass: {M_esc:.3f}\tNr of particles: {M_esc//all_particles[0].mass:.3f}")
     print(f"Final disk mass: {M_disk:.3f}\tNr. of particles: {M_disk//all_particles[0].mass:.3f}")
     print(f"Material mixing: |df| = {(df):.3f} %")
@@ -403,17 +430,10 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, f: float = 0.8, 
         with open(res_file, 'a') as res:
             res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {np.max([M_Moon / M_Moon_orig, 0.0]):17.4f} |\n")
 
-    plot_disk(all_particles, "./Figures/Disk.png")
-    write_particles(all_particles, "IGD_1e5_b70.csv")
+    # plot_disk(all_particles, "./Figures/Disk.png")
+    # csv_file = file.split("/")[-1].split(".")[0] + ".csv"
+    # write_particles(all_particles, csv_file, M_pi, R_pi, M_pi_i, R_pi_i, R_p)
 
-    # Writing out particle data to a csv file, to debug material
-    # with open("Last_particles.csv", "wt", encoding="utf-8") as out:
-    #     out.write("ID;x;y;z;v_x;v_y;v_z;Mass;Material;Epsilon;r_a;h_x;h_y;h_z;Status\n")
-    #     for i in range(len(all_particles)):
-    #         part = all_particles[i]
-    #         out.write(f"{i};{part.r[0]};{part.r[1]};{part.r[2]};")
-    #         out.write(f"{part.v[0]};{part.v[1]};{part.v[2]};{part.mass};")
-    #         out.write(f"{part.mat};{part.eps};{part.periapsis};{part.h[0]};{part.h[1]};{part.h[2]};{part.status}\n")
 
 if __name__ == "__main__":
     if len(sys.argv) == 2:
