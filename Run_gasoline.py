@@ -38,15 +38,17 @@ else:
         files = anim.animate_results(gas_input_file, impact_name)
 
         print("Analysing the results...")
-        M_pi_t = 0.9332
-        R_pi_t = 0.9940
+        M_pi_t = 0.9314
+        R_pi_t = 0.9683
         M_pi_i = 0.1385
+        R_pi_i = 0.5310
         print(f"Defaulting to values:\n Mass of pre-impact target: {M_pi_t}\n Radius of pre-impact target: {R_pi_t}\n Mass of pre-impact impactor: {M_pi_i}")
         if input("Do you want to input different values? (y/n) ") == "y":
             M_pi_t = float(input("Mass of pre-impact target: "))
             R_pi_t = float(input("Radius of pre-impact target: "))
             M_pi_i = float(input("Mass of pre-impact impactor: "))
-        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file="")
+            R_pi_i = float(input("Radius of pre-impact impactor: "))
+        an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, R_pi_i, f = 0.8, res_file="")
         exit()
     if answer == "c":
         exit()
@@ -58,7 +60,7 @@ with open(results_file, 'a') as res:
 # Generate the planets, relax them and set up the impact
 print("Starting with building the planets and setting up the impact...")
 # M_pi_t, R_pi_t, M_pi_i = bp.build_planets(input_file, results_file=results_file, distr="same-mass")
-M_pi_t, R_pi_t, M_pi_i = bp2.build_planets(N_tot, v_imp, res_file = results_file)
+M_pi_t, R_pi_t, M_pi_i, R_pi_i = bp2.build_planets(N_tot, v_imp, res_file = results_file)
 
 # Creating directories and setup for Gasoline
 print("Creating directories and setting up for Gasoline run...")
@@ -138,7 +140,7 @@ files = anim.animate_results(gas_input_file, impact_name)
 
 # Analyse the results and calculate final Moon mass
 print("Analysing the results...\n")
-an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, f = 0.8, res_file = results_file)
+an.analyse(files[-1], M_pi_t, R_pi_t, M_pi_i, R_pi_i, f = 0.8, res_file = results_file)
 
 if notify:
     os.system(f"echo '{impact_name} simulation done!' | mail -s 'Simulation complete' leventeorha@gmail.com")
