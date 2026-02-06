@@ -1,2 +1,5 @@
 # Python things
 __pycache__/
+
+# Random used data files
+*.csv
