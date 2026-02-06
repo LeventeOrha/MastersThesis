@@ -132,7 +132,7 @@ def build_planets(N_tot: float, v_imp: float, res_file: str = "./Results.md"):
 
     write_tipsy_all(target, impactor, output)
 
-    return M_t, R_t, M_i
+    return M_t, R_t, M_i, R_i
 
 if __name__ == "__main__":
     build_planets(1e6, 9.17, res_file='')
