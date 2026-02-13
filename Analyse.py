@@ -431,13 +431,13 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, R_pi_i: float, f
             res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {np.max([M_Moon / M_Moon_orig, 0.0]):17.4f} |\n")
 
     # plot_disk(all_particles, "./Figures/Disk.png")
-    # csv_file = file.split("/")[-1].split(".")[0] + ".csv"
-    # write_particles(all_particles, csv_file, M_pi, R_pi, M_pi_i, R_pi_i, R_p)
+    csv_file = file.split("/")[-1].split(".")[0] + ".csv"
+    write_particles(all_particles, csv_file, M_pi, R_pi, M_pi_i, R_pi_i, R_p)
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 2:
-        analyse(sys.argv[1], 0.9332, 0.994, 0.1385, res_file='')
+        analyse(sys.argv[1], 0.9314, 0.9683, 0.1385, 0.5310, res_file='')
     else:
         print(f"Usage: python {sys.argv[0]} <tipsy_file>\n")
         print("Analysing impact results from the given tipsy file.")
