@@ -236,86 +236,51 @@ def plot_results(files: dict):
     fig.tight_layout()
     fig.savefig(f"./Results/{files['Results_dir']}/6_timestep.png", dpi=600)
 
-class Run:
-    def __init__(self, b :np.array):
-        self.M_m = np.zeros_like(b)
-        self.L_D = np.zeros_like(b)
-        self.df = np.zeros_like(b)
-        self.dFE = np.zeros_like(b)
+def Np_comp(file):
+    data = np.genfromtxt(file, skip_header=0, delimiter=";")
 
-    def add_M(self, M: np.array):
-        self.M_m = M
+    # Filter out to only b=0.7
+    data = data[data[:,2] == 0.7071]
+    T = data[data[:,0] == 1]
+    GD = data[data[:,0] == 2]
+    IT = data[data[:,0] == 3]
+    IGD = data[data[:,0] == 4]
+    N_p = np.unique(data[:,1])
 
-    def add_L(self, L: np.array):
-        self.L_D = L
-        
-    def add_df(self, df: np.array):
-        self.df = df
-        
-    def add_dFE(self, dFE: np.array):
-        self.dFE = dFE
+    fig, ax = plt.subplots(2,2, figsize=(12,8))
 
-def Np_comp():
-    b = np.array([1e4, 1e5, 1e6])
-
-    T = Run(b)
-    T.add_M([1.5167, 1.3630, 1.2730])
-    T.add_L([1.2302, 1.2309, 1.2358])
-    T.add_dFE([8.2262, 7.6733, 10.0751])
-    T.add_df([-71.2481, -50.4099, -52.4933])
-
-    GD = Run(b)
-    GD.add_M([1.4539, 1.1517, 1.2258])
-    GD.add_L([1.2251, 1.2290, 1.2348])
-    GD.add_dFE([10.3687, 8.8852, 9.7159])
-    GD.add_df([-62.3243, -48.7709, -51.4933])
-
-    IT = Run(b)
-    IT.add_M([1.2373, 1.3517, 1.2262])
-    IT.add_L([1.2192, 1.2231, 1.2371])
-    IT.add_dFE([7.1419, 11.2709, 10.1798])
-    IT.add_df([-66.4013, -53.0863, -50.5628])
-
-    IGD = Run(b)
-    IGD.add_M([1.5919, 1.2181, 1.1972])
-    IGD.add_L([1.2126, 1.2243, 1.2329])
-    IGD.add_dFE([12.3457, 11.1882, 10.3801])
-    IGD.add_df([-64.9604, -52.0430, -50.0722])
-
-    fig, ax = plt.subplots(2, 2, figsize=(12,8))
-
-    ax[0,0].plot(b, T.M_m, "p", color="green", label="T")
-    ax[0,0].plot(b, GD.M_m, "s", color="orange", label="GD")
-    ax[0,0].plot(b, IT.M_m, "*", color="cyan", label="IT")
-    ax[0,0].plot(b, IGD.M_m, ".", color="blue", label="IGD")
+    ax[0,0].plot(N_p, T[:,10], "P", color="green", alpha=0.8, label="T")
+    ax[0,0].plot(N_p, GD[:,10], "s", color="orange", alpha=0.8, label="GD")
+    ax[0,0].plot(N_p, IT[:,10], "*", color="cyan", alpha=0.8, label="IT")
+    ax[0,0].plot(N_p, IGD[:,10], ".", color="blue", alpha=0.8, label="IGD")
     ax[0,0].legend()
     ax[0,0].set_xscale("log")
     ax[0,0].set_xlabel(r"$N_p$")
-    ax[0,0].set_ylabel(r"$M_m/M_M$")
+    ax[0,0].set_ylabel(r"$M_m\;[M_M]$")
 
-    ax[0,1].plot(b, T.L_D, "p", color="green", label="T")
-    ax[0,1].plot(b, GD.L_D, "s", color="orange", label="GD")
-    ax[0,1].plot(b, IT.L_D, "*", color="cyan", label="IT")
-    ax[0,1].plot(b, IGD.L_D, ".", color="blue", label="IGD")
-    ax[0,1].set_xscale("log")
+    ax[0,1].plot(N_p, T[:,4], "P", color="green", alpha=0.8)
+    ax[0,1].plot(N_p, GD[:,4], "s", color="orange", alpha=0.8)
+    ax[0,1].plot(N_p, IT[:,4], "*", color="cyan", alpha=0.8)
+    ax[0,1].plot(N_p, IGD[:,4], ".", color="blue", alpha=0.8)
+    ax[0,1].set_ylabel(r"$L_{sys}\;[L_{EM}]$")
     ax[0,1].set_xlabel(r"$N_p$")
-    ax[0,1].set_ylabel(r"$L_{sys}/L_{EM}$")
+    ax[0,1].set_xscale("log")
 
-    ax[1,0].plot(b, T.dFE, "p", color="green", label="T")
-    ax[1,0].plot(b, GD.dFE, "s", color="orange", label="GD")
-    ax[1,0].plot(b, IT.dFE, "*", color="cyan", label="IT")
-    ax[1,0].plot(b, IGD.dFE, ".", color="blue", label="IGD")
-    ax[1,0].set_xscale("log")
+    ax[1,0].plot(N_p, T[:,9], "P", color="green", alpha=0.8, label="T")
+    ax[1,0].plot(N_p, GD[:,9], "s", color="orange", alpha=0.8, label="GD")
+    ax[1,0].plot(N_p, IT[:,9], "*", color="cyan", alpha=0.8, label="IT")
+    ax[1,0].plot(N_p, IGD[:,9], ".", color="blue", alpha=0.8, label="IGD")
     ax[1,0].set_xlabel(r"$N_p$")
-    ax[1,0].set_ylabel(r"$\delta_{FE}$")
+    ax[1,0].set_ylabel(r"$\delta f_T$")
+    ax[1,0].set_xscale("log")
 
-    ax[1,1].plot(b, T.df, "p", color="green", label="T")
-    ax[1,1].plot(b, GD.df, "s", color="orange", label="GD")
-    ax[1,1].plot(b, IT.df, "*", color="cyan", label="IT")
-    ax[1,1].plot(b, IGD.df, ".", color="blue", label="IGD")
-    ax[1,1].set_xscale("log")
+    ax[1,1].plot(N_p, T[:,7], "P", color="green", alpha=0.8, label="T")
+    ax[1,1].plot(N_p, GD[:,7], "s", color="orange", alpha=0.8, label="GD")
+    ax[1,1].plot(N_p, IT[:,9], "*", color="cyan", alpha=0.8, label="IT")
+    ax[1,1].plot(N_p, IGD[:,9], ".", color="blue", alpha=0.8, label="IGD")
     ax[1,1].set_xlabel(r"$N_p$")
-    ax[1,1].set_ylabel(r"$\delta f_T$")
+    ax[1,1].set_ylabel(r"$\delta FE$")
+    ax[1,1].set_xscale("log")
 
     fig.tight_layout()
     fig.savefig("Figures/Comp_Np.pdf")
@@ -388,7 +353,7 @@ def b_comp(file: str):
     fig.tight_layout()
     fig.savefig("Figures/Results_comparison3.pdf")
 
-def plot_disk(files: list):
+def plot_disk(files: list, out_name: str):
     """
     Creating a 2×2 figure out of four files
     Using .csv results from Analyse.py
@@ -397,6 +362,9 @@ def plot_disk(files: list):
     
     :param files: List of four source files
     :type files: list[str]
+
+    :param out_name: Output file name
+    :type out_name: str
     """
     def read_file(file: str):
         with open(file, "rt") as inp:
@@ -422,6 +390,11 @@ def plot_disk(files: list):
 
     axes = [axes[0,0], axes[0,1], axes[1,0], axes[1,1]]
 
+    # Adding this so I have a better legend (anyways these points are "hidden" = under the planet)
+    axes[0].scatter([0], [0], color = colors[0], label=states[0])
+    axes[0].scatter([0], [0], color = colors[1], label=states[1])
+    axes[0].scatter([0], [0], color = colors[2], label=states[2])
+
     for i in range(len(axes)):
         ax = axes[i]
         x, y, z, status, R_r = read_file(files[i])
@@ -430,30 +403,31 @@ def plot_disk(files: list):
             x_mask = x[status == j]
             y_mask = y[status == j]
             z_mask = z[status == j]
-            x_mask = x_mask[z_mask < -1]
-            y_mask = y_mask[z_mask < -1]
-            ax.scatter(x_mask, y_mask, color=colors[j], label=states[j])
+            mask = (z_mask > -1.0) & (z_mask < 1.0)
+            x_mask = x_mask[mask]
+            y_mask = y_mask[mask]
+            ax.scatter(x_mask, y_mask, s=0.5, color=colors[j]) # , label=states[j]
 
         circ = plt.Circle((0,0), R_r, fill=False, color="orange")
 
-        limit = 15
+        limit = 5
         ax.add_artist(circ)
         ax.set_xlabel(r"x [$R_{\oplus}$]")
         ax.set_ylabel(r"y [$R_{\oplus}$]")
-        ax.set_xlim(-limit, limit)
-        ax.set_ylim(-limit, limit)
+        ax.set_xlim(-limit*1.4, limit)
+        ax.set_ylim(-limit*1.4, limit)
         ax.set_aspect("equal")
-        ax.set_title(files[i].split("_")[0])
+        ax.set_title(files[i].split("_")[0] + "SPH")
 
     axes[0].legend()
 
     fig.tight_layout()
-    fig.savefig("./Figures/Disk4.png", dpi=600)
+    fig.savefig("./Figures/" + out_name, dpi=600)
 
 
 # plot_results(files)
 # log_relax_length(files)
 # init_setup(files, imshow=True)
-# Np_comp()
-b_comp("Results.csv")
-# plot_disk(["T_1e5_b70.csv", "GD_1e5_b70.csv", "IT_1e5_b70.csv", "IGD_1e5_b70.csv"])
+# Np_comp("Results.csv")
+# b_comp("Results.csv")
+plot_disk(["T_1e6_b70.csv", "GD_1e6_b70.csv", "IT_1e6_b70.csv", "IGD_1e6_b70.csv"], "Disk24.png")
