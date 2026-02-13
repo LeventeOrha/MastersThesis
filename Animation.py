@@ -24,6 +24,8 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
         if (impact_name in file) and ("Material" not in file) and ("log" not in file) and ("anim" not in file) and ("smooth" not in file) and ("pres" not in file) and ("acc" not in file):
             files.append(f"./Results/{impact_name}/{file}")
 
+    files = sorted(files, key=lambda s: int(s.split(".")[-1]))
+
     # Get the maximum number of materials
     nr_mat = an.get_nr_material(f"./Results/{impact_name}") - 1 # Need this here for some reason
 
