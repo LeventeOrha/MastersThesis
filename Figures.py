@@ -19,7 +19,7 @@ files = {
     "Init_impact": "./impact.00000", # "./Results/GD_1e6/datafiles/impact.00000"
     "Nr_mat": 4,
     "Init_impact_fig": "./Figures/Initial_impact.pdf",
-    "Results_dir": "IGD_1e5_b70",
+    "Results_dir": "IGD_1e6_b70",
     "Long_relax": "./Relax/Relax_500.log"
 }
 
@@ -217,7 +217,7 @@ def plot_results(files: dict):
         mat = mat[mask]
         z = z[mask]
 
-        ax.scatter(x, y, c=mat, cmap=cmap)
+        ax.scatter(x, y, c=mat, cmap=cmap, s=2)
 
         ax.text(
             0.95, 0.95, f"t = {(float(act_files[i]) * 806.727 / 36000):.2f}", # Converted to actual hours
@@ -276,8 +276,8 @@ def Np_comp(file):
 
     ax[1,1].plot(N_p, T[:,7], "P", color="green", alpha=0.8, label="T")
     ax[1,1].plot(N_p, GD[:,7], "s", color="orange", alpha=0.8, label="GD")
-    ax[1,1].plot(N_p, IT[:,9], "*", color="cyan", alpha=0.8, label="IT")
-    ax[1,1].plot(N_p, IGD[:,9], ".", color="blue", alpha=0.8, label="IGD")
+    ax[1,1].plot(N_p, IT[:,7], "*", color="cyan", alpha=0.8, label="IT")
+    ax[1,1].plot(N_p, IGD[:,7], ".", color="blue", alpha=0.8, label="IGD")
     ax[1,1].set_xlabel(r"$N_p$")
     ax[1,1].set_ylabel(r"$\delta FE$")
     ax[1,1].set_xscale("log")
@@ -430,4 +430,4 @@ def plot_disk(files: list, out_name: str):
 # init_setup(files, imshow=True)
 # Np_comp("Results.csv")
 # b_comp("Results.csv")
-plot_disk(["T_1e6_b70.csv", "GD_1e6_b70.csv", "IT_1e6_b70.csv", "IGD_1e6_b70.csv"], "Disk24.png")
+plot_disk(["impact.csv", "impact.csv", "impact.csv", "impact.csv"], "Disk0.png")
