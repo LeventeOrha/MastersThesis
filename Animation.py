@@ -17,17 +17,17 @@ def read_material(file: str, nr_mat: int): # Number of materials
     return material
 
 
-def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
-    files = [f"./Results/{impact_name}/datafiles/{init_file}"] # Initial file (different place, name)
+def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow", results_dir: str = "./Results/"):
+    files = [f"{results_dir}{impact_name}/datafiles/{init_file}"] # Initial file (different place, name)
 
-    for file in os.listdir(f"./Results/{impact_name}"): # Resulting files from Gasoline
+    for file in os.listdir(f"{results_dir}{impact_name}"): # Resulting files from Gasoline
         if (impact_name in file) and ("Material" not in file) and ("log" not in file) and ("anim" not in file) and ("smooth" not in file) and ("pres" not in file) and ("acc" not in file):
-            files.append(f"./Results/{impact_name}/{file}")
+            files.append(f"{results_dir}{impact_name}/{file}")
 
     files = sorted(files, key=lambda s: int(s.split(".")[-1]))
 
     # Get the maximum number of materials
-    nr_mat = an.get_nr_material(f"./Results/{impact_name}") - 1 # Need this here for some reason
+    nr_mat = an.get_nr_material(f"{results_dir}{impact_name}") - 1 # Need this here for some reason
 
     # Create own colormap (for specific number of materials)
     if nr_mat == 4:
@@ -41,8 +41,8 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
     # Get limits for axes
     x, y, z, v_x, v_y, v_z, mass = an.read_data(files[0])
     mult = 2.0 # Multiplier for the axes
-    x_lim = (min(x) * mult*3.0, max(x) * mult) # Extending plot to the bottom left, as that's the directon the tail might go
-    y_lim = (min(y) * mult*3.0, max(y) * mult)
+    x_lim = (-7, 5) # Extending plot to the bottom left, as that's the directon the tail might go (min(x) * mult*3.0, max(x) * mult)
+    y_lim = (-7, 5) # min(y) * mult*3.0, max(y) * mult
 
     # Create base figure
     fig, ax = plt.subplots()
@@ -87,7 +87,8 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
         points = np.column_stack((x, y))
         sc.set_offsets(points)
         sc.set_array(material)
-        ax.set_title(f"Frame {frame + 1}/{len(files)}")
+        time = float(files[frame].split(".")[-1]) * 806.727 / 36000
+        ax.set_title(f"t = {time:.2f} hr")
         return sc,
 
     # Create animation
@@ -101,6 +102,6 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow"):
 
 if __name__ == "__main__":
     # Example usage
-    impact_name = "Test1106"
+    impact_name = "IGD_1e6_b70"
     init_file = "impact.00000"
-    animate_results(init_file, impact_name)
+    animate_results(init_file, impact_name, results_dir="../../../../../../../../mn/stornext/d5/data/leventeo/")

@@ -1,4 +1,3 @@
-import build_planets2 as bp2
 import build_planets as bp
 import Analyse as an
 import os
@@ -8,7 +7,7 @@ import Animation as anim
 import sys
 
 impact_name = sys.argv[1]  # Name of the impact simulation sys.argv[1]
-N_tot = 1e5
+N_tot = 1e4
 v_imp =  float(sys.argv[3])
 
 analyse_params = "./datafiles/Analyse_params.dat" # Parameters file for analysis
@@ -23,7 +22,7 @@ gas_input_file = "impact.00000" # Input file for Gasoline
 # Number of processes to run mpi on
 hostname = subprocess.run(["hostname"], capture_output=True)
 if "hyades" in f"{hostname.stdout}":
-    num_proc = os.cpu_count() // 2 # use half to Hyades - OTHERWISE SEGMENTATION FAULT
+    num_proc = os.cpu_count() // 2 # use half to Hyades5 - OTHERWISE SEGMENTATION FAULT
 else:
     num_proc = os.cpu_count() - 1 # Leave one for free to use
 
@@ -60,7 +59,7 @@ with open(results_file, 'a') as res:
 # Generate the planets, relax them and set up the impact
 print("Starting with building the planets and setting up the impact...")
 # M_pi_t, R_pi_t, M_pi_i = bp.build_planets(input_file, results_file=results_file, distr="same-mass")
-M_pi_t, R_pi_t, M_pi_i, R_pi_i = bp2.build_planets(N_tot, v_imp, res_file = results_file)
+M_pi_t, R_pi_t, M_pi_i, R_pi_i = bp.build_planets(N_tot, v_imp, res_file = results_file)
 
 # Creating directories and setup for Gasoline
 print("Creating directories and setting up for Gasoline run...")
@@ -125,7 +124,7 @@ try: # Catching keyboard interrupt to continue to analysis if Gasoline takes too
 
         while proc.poll() is None:
             num = tail_last_line(f"./Results/{impact_name}/{impact_name}.log")
-            sys.stdout.write(f"\rTime step {num:5} done")
+            sys.stdout.write(f"\rTime step {num:6.0f} done")
             sys.stdout.flush()
             time.sleep(0.2)
         sys.stdout.write("\rGasoline finished!\n")

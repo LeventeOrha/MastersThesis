@@ -368,11 +368,11 @@ def plot_disk(files: list, out_name: str):
     """
     def read_file(file: str):
         with open(file, "rt") as inp:
-            M_t, R_t, M_i, R_i, R_p = map(float, inp.readline().strip().split(";"))
-        rho_t = M_t / (4.0/3.0 * np.pi * R_t**3)
-        rho_i = M_i / (4.0/3.0 * np.pi * R_i**3)
+            M_p, R_p, M_s, R_s = map(float, inp.readline().strip().split(";"))
+        rho_p = M_p / (4.0/3.0 * np.pi * R_p**3)
+        rho_s = M_s / (4.0/3.0 * np.pi * R_s**3)
 
-        R_roche = R_p * (2.0 * rho_t / rho_i)**(1.0/3.0)
+        R_roche = R_p * (2.0 * rho_p / rho_s)**(1.0/3.0)
 
         data = np.genfromtxt(file, delimiter=";", skip_header=2)
 
@@ -428,6 +428,6 @@ def plot_disk(files: list, out_name: str):
 # plot_results(files)
 # log_relax_length(files)
 # init_setup(files, imshow=True)
-# Np_comp("Results.csv")
-# b_comp("Results.csv")
-plot_disk(["impact.csv", "impact.csv", "impact.csv", "impact.csv"], "Disk0.png")
+Np_comp("Results.csv")
+b_comp("Results.csv")
+# plot_disk(["T_1e6_b70.csv", "GD_1e6_b70.csv", "IT_1e6_b70.csv", "IGD_1e6_b70.csv"], "Disk2.png")

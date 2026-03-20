@@ -29,3 +29,4 @@ dTheta   = 0.6
 bViscosityLimiter        = 0
 bViscosityLimitdt        = 0
 bEwald   = 0
+bSphSingleStep = 1

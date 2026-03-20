@@ -1,5 +1,5 @@
-achInFile 	 = TestP_4.00000 
-achOutName 	 = TestP_4 
+achInFile 	 = Stab_test_5.00000 
+achOutName 	 = Stab_test_5 
 achMaterialFile = Relax_2mat.dat_material
 bPeriodic        = 0
 dDelta   = 0.1

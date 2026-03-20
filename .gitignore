@@ -3,3 +3,4 @@ __pycache__/
 
 # Random used data files
 *.csv
+*.dat

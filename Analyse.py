@@ -223,7 +223,7 @@ def plot_disk(all_particles: list, file: str, rho_t: float, rho_i: float, R_p: f
     fig.tight_layout()
     fig.savefig(file, dpi=500)
 
-def write_particles(all_particles: list[Particle], file: str, M_t: float, R_t: float, M_i: float, R_i: float, R_p: float):
+def write_particles(all_particles: list[Particle], file: str, M_p: float, R_p: float, M_s: float, R_s: float):
     '''
     Write out particle data to a file - 0 for planet, 1 for disk, 2 for escaped
     
@@ -233,24 +233,21 @@ def write_particles(all_particles: list[Particle], file: str, M_t: float, R_t: f
     :param file: Destination to write all particles into
     :type file: str
 
-    :param M_t: Pre-impact mass of target
-    :type M_t: float
+    :param M_p: Mass of planet
+    :type M_p: float
     
-    :param R_t: Pre-impact radius of target
-    :type R_t: float
-    
-    :param M_i: Pre-impact mass of impactor
-    :type M_i: float
-    
-    :param R_i: Pre-impact mass of impactor
-    :type R_i: float
-    
-    :param R_p: Radius of final planet
+    :param R_p: Radius of planet
     :type R_p: float
+    
+    :param M_s: Mass of satellite
+    :type M_s: float
+    
+    :param R_s: Radius of satellite
+    :type R_s: float
     '''
 
     with open(file, "wt") as out:
-        out.write(f"{M_t};{R_t};{M_i};{R_i};{R_p}\n")
+        out.write(f"{M_p};{R_p};{M_s};{R_s}\n")
         out.write("# x ; y ; z ; vx ; vy ; vz ; m ; material ; epsilon ; r ; hx ; hy ; hz ; status\n")
         for part in all_particles:
             out.write(f"{part.r[0]};{part.r[1]};{part.r[2]};")
@@ -290,7 +287,7 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, R_pi_i: float, f
     '''
 
     # Constants
-    G = 1.0 # c.G.value / (c.M_earth.value * (c.R_earth.value**3))
+    G = 1.0
     K = 0.35 # Gyration constant
     EPS = 1e-12
     imax = 1000
@@ -298,6 +295,7 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, R_pi_i: float, f
     L_EM = 3.61e34 # Earth-Moon system angular momentum in kg m^2 / s
     dSecUnit = 806.727
     L_EM = (L_EM * dSecUnit) / (c.M_earth.value * c.R_earth.value**2) # The same in code units
+    rho_s = 3346.4 / (c.M_earth.value / c.R_earth.value**3) # Bulk density of actual Moon, from kg/m^3 to code units
 
     # Estimate total system mass (guess for iteration)
     M_pl = (M_pi + M_pi_i) * 0.8 # 80% of the total system mass
@@ -431,13 +429,17 @@ def analyse(file: str, M_pi: float, R_pi: float, M_pi_i: float, R_pi_i: float, f
             res.write(f" {np.linalg.norm(L_sys)/L_EM:24.4f} | {np.linalg.norm(L_d)/L_EM:20.4f} | {(M_disk / M_Moon_orig):17.4f} | {d_FE:15.4f} | {(M_esc / M_Moon_orig):21.4f} | {df:14.4f} | {np.max([M_Moon / M_Moon_orig, 0.0]):17.4f} |\n")
 
     # plot_disk(all_particles, "./Figures/Disk.png")
+    R_s = ((3.0 * M_Moon) / (4.0 * np.pi * rho_s))**(1.0/3.0) # Calculate radius of satellite assuming normal Moon bulk density
     csv_file = file.split("/")[-1].split(".")[0] + ".csv"
-    write_particles(all_particles, csv_file, M_pi, R_pi, M_pi_i, R_pi_i, R_p)
+    write_particles(all_particles, csv_file, M_pl, R_p, M_Moon, R_s)
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 2:
-        analyse(sys.argv[1], 0.9314, 0.9683, 0.1385, 0.5310, res_file='')
+        file = sys.argv[1]
+        if "mn" in sys.argv[1]:
+            file = "../../../../../../../../mn/stornext/d5/data/leventeo" + file.replace("mn", "") # Only works on the servers, and inside "Summa"/"MastersThesis" directory
+        analyse(file, 0.9314, 0.9683, 0.1385, 0.5310, res_file='')
     else:
         print(f"Usage: python {sys.argv[0]} <tipsy_file>\n")
         print("Analysing impact results from the given tipsy file.")
