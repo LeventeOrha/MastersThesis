@@ -4,3 +4,6 @@ __pycache__/
 # Random used data files
 *.csv
 *.dat
+
+# High resolution files (too large)
+Relax/*_7.*
