@@ -41,11 +41,11 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow", res
     # Get limits for axes
     x, y, z, v_x, v_y, v_z, mass = an.read_data(files[0])
     mult = 2.0 # Multiplier for the axes
-    x_lim = (-7, 5) # Extending plot to the bottom left, as that's the directon the tail might go (min(x) * mult*3.0, max(x) * mult)
-    y_lim = (-7, 5) # min(y) * mult*3.0, max(y) * mult
+    x_lim = (-(32.0-32.0/2.4), 32.0/2.4) # Extending plot to the bottom left, as that's the directon the tail might go (min(x) * mult*3.0, max(x) * mult)
+    y_lim = (-(18.0 - (18.0 / (16.0/7.0))), 18.0 / (16.0/7.0)) # min(y) * mult*3.0, max(y) * mult
 
     # Create base figure
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(16,9))
 
     # Coloring to black background
     fig.patch.set_facecolor('black')
@@ -96,7 +96,7 @@ def animate_results(init_file: str, impact_name: str, cmap: str = "rainbow", res
 
     # Save animation
     print("Animation created, saving...")
-    ani.save(f"./Results/{impact_name}/{impact_name}_anim.gif", writer='pillow', fps=10)
+    ani.save(f"./{results_dir}/{impact_name}/{impact_name}_anim.gif", writer='pillow', fps=10)
 
     return files
 
