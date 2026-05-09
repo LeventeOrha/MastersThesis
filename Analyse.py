@@ -5,6 +5,9 @@ import sys
 import os
 import astropy.constants as c
 
+# To have the analyzation based on the center of mass or lowest potential (center of planet)
+potential = True
+
 class Particle:
     def __init__(self, mass, x, y, z, v_x, v_y, v_z, mat):
         self.r = np.array([x, y, z])        # Position vector
@@ -69,18 +72,20 @@ def read_data(file: str):
     v_y = data[:,5]
     v_z = data[:,6]
 
-    phi = data[:,11]
+    if potential == True:
+        phi = data[:,11]
 
-    idx = np.argmin(phi)
-    R_cm = [x[idx], y[idx], z[idx]]
-    V_cm = [v_x[idx], v_y[idx], v_z[idx]]
+        idx = np.argmin(phi)
+        R_cm = [x[idx], y[idx], z[idx]]
+        V_cm = [v_x[idx], v_y[idx], v_z[idx]]
 
-    # Mass of system
-    # M_sys = mass.sum()
+    else:
+        # Mass of system
+        M_sys = mass.sum()
 
-    # # Center of mass properties
-    # R_cm = [np.sum(mass * x) / M_sys, np.sum(mass * y) / M_sys, np.sum(mass * z) / M_sys]           # Position
-    # V_cm = [np.sum(mass * v_x) / M_sys, np.sum(mass * v_y) / M_sys, np.sum(mass * v_z) / M_sys]     # Velocity
+        # # Center of mass properties
+        R_cm = [np.sum(mass * x) / M_sys, np.sum(mass * y) / M_sys, np.sum(mass * z) / M_sys]           # Position
+        V_cm = [np.sum(mass * v_x) / M_sys, np.sum(mass * v_y) / M_sys, np.sum(mass * v_z) / M_sys]     # Velocity
 
     # Modify original arrays to shift to the center of mass
     x = x - R_cm[0]
