@@ -1,0 +1,36 @@
+# /uio/hume/student-u07/leventeo/Thesis/gasoline/gasoline_GD -s 64 -o Relax/Theia_5 -I Relax/datafiles/Theia_5.00000 Relax/datafiles/Relax.param 
+# PKDGRAV/GASOLINE Version 1.11.2 of $Date$
+# Code compiled: Mar 19 2026 15:07:09
+# Preprocessor macros: CHECKPOINT_VERSION=9 GASOLINE VSIGVISC GDFORCE WENDLAND NOCOOLING DTADJUST ESPACCH DIFFUSION DODVDS
+
+# Run started: Tue Mar 24 10:42:42 2026
+# Master host: hyades6.uio.no
+# N: 12945 nThreads: 24 bDiag: 0 Verbosity flags: (1,1,1,1,2)
+
+# UNITS:  dMsolUnit: 3.00251e-06 dKpcUnit: 2.06675e-13 dErgPerGmUnit: 6.2492e+11 dGmPerCcUnit (z=0): 23.0367 dSecUnit: 806.727 (2.55637e-11 Myr) dKmPerSecUnit (z=0): 7.90519
+# BOX PARAMETERS:  bPeriodic: 0 bRestart: 0 bComove: 0 dPeriod: 1 dxPeriod: 1 dyPeriod: 1 dzPeriod: 1
+# RUN DURATION:  iStartStep: 0 iStopStep: 1 nSteps: 1 iWallRunTime: 0 dRedTo: 0
+# READ/WRITE:  bParaRead: 1 bParaWrite: 1 bParaWriteCheck: 1 bOverwrite: 0 iBinaryOutput: 1 iReadIOrder: 0 bNoReOrder: 0 bStandard: 1 iOutInterval(1,0): 215 (0) dDumpFrameStep: -1 dDumpFrameTime: -1 iLogInterval: 5 bLogTiming: 0 (0000) iCheckInterval: 100 bDoDensity: 0 bDoDensityTwoPhase: 0 dExtraStore: 0.200000 achInFile: Relax/datafiles/Theia_5.00000 achOutName: Relax/Theia_5 achDataSubPath: .
+# INTEGRATION:  bCannonical: 1 bKDK: 1 iDoTimeClamp: 0 dTimeClamp: -1 iOrder: 4 iEwOrder: 4 nReplicas: 0 dEwCut: 2.600000 dEwhCut: 2.800000
+# DOMAIN DECOMPOSITION:  dFracNoDomainDecomp: 0.002 dFracNoDomainDimChoice: 0.1 bFastGas: 1 dFracFastGas: 0.2 bSplitWork: 1 bRungDD: 0 dRungDDWeight: 1  nTruncateRung: 0 bLowerSoundSpeed: 0 bGasDomainDecomp: 0
+# TREEBUILD:  nBucket: 8 iTreeZipStep: 0 bTreeZipLocal: 1 iOpenType: JOSH dTheta: 0.600000 daSwitchTheta: 0.333333 dTheta2: 0.600000 dAbsPartial: 0 dRealPartial: 0 dAbsTotal: 0 dRelTotal: 0
+# SOFTENING:  dSoft: input bPhysicalSoft: 0 bVariableSoft: 0 (1 1 1) nSoftNbr: 32 bSoftByType: 1 bSoftMaxMul: 1 dSoftMax: 0 bDoSoftOutput: 0
+# TIMESTEPPING:  dDelta: 0.1 dDeltaSph: 0 dEta: 0.175 dEtauDot: 0.25 dTMinDt: 0 duMinDt: 0 dEtaDeltaAccel: 0.2 dEtaCourant: 0.4 (0.25) iMaxRung: 29 bGravStep: 0 bEpsAccStep: 1 bDensityStep: 0 bDeltaAccelStep: 0 (gt): 0 bLongRangeStep: 0 nTruncateRung: 0 bNonSymp: 1
+# COSMOLOGY:  dHubble0: 0 dOmega0: 1 dLambda: 0 dOmegaRad: 0 dOmegab: 0 dQuintess: 0
+# GRAVITY:  bEwald: 0 bSqrtPhiStep: 0 bDoGravity: 1 bDoSelfGravity: 1 bFandG: 0 bHeliocentric: 0 dCentMass: 1 dSunSoft: 0 bElliptical: 0 bEllipticalDarkNFW: 0 bLogHalo: 0 bHernquistSpheroid: 0 bNFWSpheroid: 0 bGalaxyDiskVerticalPotential: 0 dGalaxyDiskVerticalPotentialVc: 220 dGalaxyDiskVerticalPotentialR: 6 dGalaxyDiskVerticalPotentialStarSigma: 0 dGalaxyDiskVerticalPotentialStarH: 0.4 dGalaxyDiskVerticalPotentialGasSigma: 0 dGalaxyDiskVerticalPotentialGasH: 0.13
+# GRAVITY: bHomogSpheroid: 0 dHomogSpheroidM: 16 dHomogSpheroidR: 16 bBodyForce: 0 dBodyForceConst: 0 bMiyamotoDisk: 0 bTimeVarying: 0 bRotatingBar: 0 bRotFrame: 0 dOmega: 0 dOmegaDot: 0
+# ROTATING BAR:  dRotBarMass: 0 dRotBarLength: 0 dRotBarCorotFac: 0 dRotBarTurnOff: 0 dRotBarTurnOn: 0 dRotBarAmpFac: 0 dRotBarDuration: 0 dRotBarPosAng: -nan dRotBarTime0: 0 dRotBarOmega: 0 dRotBarB5: 0 dRotBarIz: 0 dRotBarLz: 3.55727e-321 dRotBarLz0: 3.16202e-322 bFixedBar: 0 bBarMonopole: 1 dRotBarMonoPoleFac: 1
+# NON-INERTIAL REFERENCE FRAME:  bPatch: 0 bPatchVerticalGravity: 1 iStripOption: 2
+# SINKS:  bDoSinks: 0 bBHSink: 0 dBHSinkEddEff: 0.1 dBHSinkFeedbackEff: 0.05 dBHSinkAlpha: 1 bDoBHKick: 0 bBHTurnOffCooling: 0 bSmallBHSmooth: 0 bBHMindv: 0 bBHAccreteAll: 1 bDoSinksAtStart: 0 bSinkThermal: 0 dSinkRadius: 0 dSinkBoundOrbitRadius: 0 dSinkMustAccreteRadius: 0 dSinkMassMin: 0 bSinkForm: 0 bSinkFormSimple: 0 bSinkFormJeans: 0 bSinkFormDivV: 0 (0) bSinkFormDivAcc: 0 (0) bSinkFormDV: 0 bSinkFormPotMin: 0 nSinkFormMin: 64 bSinkAngMomOutput: 0 bSinkMerge: 1
+# SINKS: nJeans: 50 dJeansConstant: 23.3246 dSinkFormDensity: -1 dSinkTimeEligible: 0
+# SPH:  nSmooth: 64 nSmoothMax: 640 nSmoothMin: 32 hMaxSmooth: 1e+30 fDensitySmoothMinPhys: 0 fDensitySmoothMinCode: 0 dFacQ: 0.000000 nInitCorrIter: 50 dhMinOverSoft: 0.1 dResolveJeans: 0 dInitGasMass: 0 bVariableAlpha: 0 bDoGas: 1 bInitGasDensity: 1 bGeometric: 0 bGasAdiabatic: 0 bGasIsothermal: 0 bGasCooling: 0 bShockTracker: 0 dShockTrackerA: 0.16 dShockTrackerB: 0.4 dTauAlpha: 0.1 dAlphaMax: 4 dAlphaMin: 0 dNAlphaNoise: 100 dAFac: 2 dConstAlpha: 1 dConstBeta: 2
+# SPH: bViscosityLimiter: 0 iViscosityLimiter: 0 bViscosityLimitdt: 0 bBulkViscosity: 0 bSphStep: 1 bSphSingleStep: 0 ddHonHLimit: 0.1 bSimpleGasDrag: 0 bEpstein: 1 dGamma: 1e-11
+# GROWMASS:  nGrowMass: 0 bGrowDark: 1 bGrowGas: 1 bGrowStar: 1 dGrowDeltaM: 0 dGrowStartT: 0 dGrowEndT: 1 dGrowMaxM: 1.79769e+308 dGrowMinM: 0
+# GAS PHYSICS:  dConstGamma: 1.66667 dMeanMolWeight: 1 dGasConst: 0.000132232 dTuFac: 0.000198349 dKBoltzUnit: 1 dPext: 0 nSuperCool: 0 bSymCool: 0 dCoolDens: 50 dCoolFac: 0.95 dCoolMaxDens: 1e+08 bConstantDiffusion: 0 dMetalDiffusionCoeff: 0 dThermalDiffusionCoeff: 0 dEvapCoeff: 1.2e-07 dEvapMinTemp: 100000 bThermalCondLinearCodeUnits: 0 bThermalCondTauConst: 0 dThermalCondTau: 1 dThermalCondCoeff: 1.2e-07 dThermalCondSatCoeff: 17 dThermalCond2Coeff: 500
+# GAS PHYSICS: dThermalCond2SatCoeff: 0.5 dEtaDiffusion: 0.1 dEtaHyp: 0.1
+
+# TimeOut: none
+
+# Log entries:
+# [dTime] [z] [Etot] [Ekin] [Epot] [Eth] [Emag] [totentrop] [totenstro] [Lx] [Ly] [Lz] [Llinx] [Liny] [Llinz] [cmx] [cmy] [cmz] [MWxy] [MWyz] [MWzx] [RSxy] [RSyz] [RSzx] [divBAvg] [divBMax] [divBerrAvg] [divBerrMax] [alphaAvg] [alphaMax] [betaMax] [betaAvg] [betaMin] [etaresAvg] [kinviscAvg] [rmsmach] [vrms] [rhogasAvg] [rhogasMax] [Q1Avg] [Q1Max] [Q2Avg] [Q2Max] [E0Avg] [E0Max] [Q4Avg] [Q4Max] [WallTime] [dWMax] [dImax] [dEMax] [dMultiEff]
+0.0000e+00 0.0000e+00 -2.059040961308e-02 0.000000000000e+00 -2.255291584701e-02 1.962506233924e-03 0.000000000000e+00 2.815518765119e-02 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 3.149254632760e-03 7.677123772621e-01 0.000000000000e+00 -1.172147451106e-05 -1.014492273608e-06 -1.252424524993e-17 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 1.103182157724e-01 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 0.000000000000e+00 2.209991984055e-01 4.948484992208e-01 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 -1.797693134862e+308 0.000000000000e+00 -1.797693134862e+3080 0.0000e+00 1.4622e-02 0.0000e+00 1.0000e+00
