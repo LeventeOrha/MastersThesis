@@ -110,6 +110,7 @@ def tail_last_line(file):
     line = line.strip()
     try:
         line = float(line) * 10
+        line = int(line)
     except ValueError:
         pass
     return line
@@ -120,14 +121,20 @@ try: # Catching keyboard interrupt to continue to analysis if Gasoline takes too
         import sys
         import time
         # subprocess.run(run_gas.split(" "))
+        start = time.perf_counter()
         proc = subprocess.Popen(run_gas.split(" "), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         while proc.poll() is None:
             num = tail_last_line(f"./Results/{impact_name}/{impact_name}.log")
-            sys.stdout.write(f"\rTime step {num:6.0f} done")
+            sys.stdout.write(f"\rTime step {num:6} done")
             sys.stdout.flush()
             time.sleep(0.2)
-        sys.stdout.write("\rGasoline finished!\n")
+        end = time.perf_counter()
+
+        elapsed = end - start
+        sys.stdout.write(f"\rGasoline finished in {elapsed:.2f} seconds!\n")
+        with open("gas_time.dat", "wt") as time_out:
+            time_out.write(f"N_p: {N_tot}\ntime: {elapsed} seconds")
     else:
         raise FileNotFoundError(f"Gasoline executable not found at {gasoline}. Please check the path.")
 except KeyboardInterrupt:
