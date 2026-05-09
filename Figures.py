@@ -8,13 +8,13 @@ import Analyse as an
 import os
 
 files = {
-    "Target_source": "../CreatePlanet/testplanet_2layer.dat",
-    "Target_relaxed": "./Relax/Earth.00200",
+    "Target_source": "./datafiles/Earth_PES095_2layer.dat",
+    "Target_relaxed": "./Relax//Earth_5.00215",
     "Target_log": "./Relax/Earth.log",
-    "Impactor_source": "../CreatePlanet/theia_multipleT13ms.dat",
-    "Impactor_relaxed": "./Relax/Theia.00200",
+    "Impactor_source": "./datafiles/theia_multipleT13ms.dat",
+    "Impactor_relaxed": "./Relax/Theia_5.00215",
     "Impactor_log": "./Relax/Theia.log",
-    "Radial_profile": "Rad_prof.pdf",
+    "Radial_profile": "./Figures/Rad_prof.pdf",
     "Log_plot": "Log_plot.pdf",
     "Init_impact": "./impact.00000", # "./Results/GD_1e6/datafiles/impact.00000"
     "Nr_mat": 4,
@@ -247,7 +247,7 @@ def Np_comp(file):
     IGD = data[data[:,0] == 4]
     N_p = np.unique(data[:,1])
 
-    fig, ax = plt.subplots(2,2, figsize=(12,8))
+    fig, ax = plt.subplots(2,2, figsize=(10,6))
 
     ax[0,0].plot(N_p, T[:,10], "P", color="green", alpha=0.8, label="T")
     ax[0,0].plot(N_p, GD[:,10], "s", color="orange", alpha=0.8, label="GD")
@@ -303,7 +303,7 @@ def b_comp(file: str):
     b = np.unique(data[:,2])
 
     # L_D is column 5, M_D is 6
-    fig, ax = plt.subplots(3,2, figsize=(12, 10))
+    fig, ax = plt.subplots(3,2, figsize=(10, 8))
 
     ax[0,0].plot(b, T[:,10], "P", color="green", alpha=0.8, label="T")
     ax[0,0].plot(b, GD[:,10], "s", color="orange", alpha=0.8, label="GD")
@@ -424,10 +424,110 @@ def plot_disk(files: list, out_name: str):
     fig.tight_layout()
     fig.savefig("./Figures/" + out_name, dpi=600)
 
+def plot_time(files: list[str], out: str = "./Figures/runtimes.pdf"):
+    fig, ax = plt.subplots(2,1, figsize=(8,6))
 
+    for i in range(0,2):
+        data = []
+        with open(files[i], "rt") as inp:
+            for line in inp:
+                data.append(float(line.strip()))
+        data = np.array(data)
+
+        ax[i].plot(data * 1000) # As time is in seconds, need in ms
+        ax[i].set_xlabel("Nr. function calls")
+        ax[i].set_ylabel("t [ms]")
+
+    fig.tight_layout()
+    fig.savefig(out)
+
+def compare(results_dirs: list[str], titles: list[str]):
+    # Create a 2×3 figure of two different simulations, but at the exact same timesteps
+
+    nums = []
+    for file in os.listdir("./Results/" + results_dirs[0]):
+        if ("Material" not in file) and ("log" not in file) and ("." in file) and ("gif" not in file) and ("pdf" not in file) and ("png" not in file) and ("md" not in file):
+            nums.append(int(file.split(".")[1]))
+
+    nums = np.array(sorted(nums))
+    targets = np.logspace(np.log10(nums[0]), np.log10(nums[-1]), 4)
+
+    act_files = [min(nums, key=lambda x: abs(x-t)) for t in targets] # Connects ideal timepoint to actual files (closes to that)
+
+    act_files = act_files * 2
+    act_files.sort()
+    
+    # Plot that six file
+    fig, axes = plt.subplots(3,2, figsize=(10,15))
+    axes = axes.flatten().tolist()
+
+    cmap = "inferno"
+
+    if files["Nr_mat"] == 4:
+        colors = ["#1f3a5f", "#5bc0eb", "#7b1e1e", "#f4a261"]
+    elif files["Nr_mat"] == 6:
+        colors = ["#fa0202", "#02fa4d", "#a3fa02", "#02faee", "#9f02fa", "#2b02fa"]
+
+    if files["Nr_mat"] in [4, 6]:
+        cmap = ListedColormap(colors, name="Custom_cmap")
+
+    for i in range(6):
+        ax = axes[i]
+
+        if i % 2 == 0:
+            file = f"./Results/{results_dirs[0]}/{results_dirs[0]}.{act_files[i]:05d}"
+        else:
+            file = f"./Results/{results_dirs[1]}/{results_dirs[1]}.{act_files[i]:05d}"
+        
+        x, y, z, v_x, v_y, v_z, mass = an.read_data(file)
+        if i == 0:
+            mult = 2.0 # Multiplier for the axes
+            x_lim = (-8, 5) #(min(x) * mult, max(x) * mult)
+            y_lim = (-8, 5) #(min(y) * mult, max(y) * mult)
+
+        mat = ani.read_material(file, nr_mat=files["Nr_mat"])
+
+        # Sort particles by their z position
+        order = np.argsort(z)
+        x = x[order]
+        y = y[order]
+        z = z[order]
+        mat = mat[order]
+
+        # Filtering to only plot particles which -0.2 <= z <= 0.2
+        mask = (z >= -0.1) & (z <= 0.1)
+        x = x[mask]
+        y = y[mask]
+        mat = mat[mask]
+        z = z[mask]
+
+        ax.scatter(x, y, c=mat, cmap=cmap, s=2)
+
+        ax.text(
+            0.95, 0.95, f"t = {(float(act_files[i]) * 806.727 / 36000):.2f}", # Converted to actual hours
+            transform=ax.transAxes,
+            ha="right", va='top',
+            bbox=dict(boxstyle="round", fc="white", ec="#e4e4e4", alpha=0.8)
+        )
+
+        # ax.set_title(f"t = {act_files[i]}")
+        ax.set_xlim(x_lim[0], x_lim[1])
+        ax.set_ylim(y_lim[0], y_lim[1])
+        ax.set_aspect("equal")
+        ax.set_xlabel(r"x [$R_{\oplus}$]")
+        ax.set_ylabel(r"y [$R_{\oplus}$]")
+
+    axes[0].set_title(titles[0])
+    axes[1].set_title(titles[1])
+    fig.tight_layout()
+    fig.savefig(f"./Figures/Lat-Rel_comp.png", dpi=600)
+
+rad_prof(files)
 # plot_results(files)
 # log_relax_length(files)
 # init_setup(files, imshow=True)
-Np_comp("Results.csv")
-b_comp("Results.csv")
+# Np_comp("Results.csv")
+# b_comp("Results.csv")
 # plot_disk(["T_1e6_b70.csv", "GD_1e6_b70.csv", "IT_1e6_b70.csv", "IGD_1e6_b70.csv"], "Disk2.png")
+# plot_time(["runtimes1e4.dat", "runtimes1e5.dat"])
+# compare(["IGD_1e5_b70_t", "IGD_1e5_b70_lat"], ["Relaxed", "Non-relaxed"])
